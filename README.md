@@ -37,7 +37,7 @@ To avoid data leakage, only fields known at ticket creation are used. End-of-inc
 
 ## The prototype
 
-**Power BI dashboard** (`powerbi/practicum_powerbi.pbix`, needs Power BI Desktop on Windows). All three pages are also in [`powerbi/SLA_EarlyWarning_Dashboard.pdf`](powerbi/SLA_EarlyWarning_Dashboard.pdf).
+**Power BI dashboard** (`powerbi/practicum_powerbi.pbix`, needs Power BI Desktop on Windows). All three pages are also in [`powerbi`](https://github.com/zukui1984/sla-early-warning/tree/master/powerbi).
 
 | Page | What it shows |
 |---|---|
@@ -57,7 +57,7 @@ To avoid data leakage, only fields known at ticket creation are used. End-of-inc
 | 0.40 to under 0.50 | Watch | Review within one hour |
 | Below 0.40 | Normal | Normal handling |
 
-**n8n alert** (): runs every morning at 8:00 or by hand, reads `data/predictions.csv` from this repository, keeps the High tickets and sends the five with the highest scores as one ntfy push notification.
+**n8n alert** (`n8n/SLA Early-Warning alert.json`): runs every morning at 8:00 or by hand, reads `data/predictions.csv` from this repository, keeps the High tickets and sends the five with the highest scores as one ntfy push notification.
 
 ![n8n workflow](n8n/n8n-1.jpg)
 
@@ -70,7 +70,7 @@ To avoid data leakage, only fields known at ticket creation are used. End-of-inc
 | `python/` | `1_model.ipynb`: model comparison and threshold choice; `2_risk_scores.ipynb`: risk scores, reasons and output files |
 | `powerbi/` | Dashboard file and full-size screenshots of the three pages |
 | `n8n/` | Alert workflow (import into n8n) and screenshots |
-| `incident_sla_dataset.zip` | The original dataset (`incident_event_log.csv`) |
+| `incident_sla_dataset.zip` | The original dataset (`incident_event_log.csv`) or this link: https://archive.ics.uci.edu/dataset/498/incident+management+process+enriched+event+log |
 
 ## How to reproduce
 
