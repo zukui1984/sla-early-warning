@@ -35,6 +35,50 @@ flowchart LR
 
 To avoid data leakage, only fields known at ticket creation are used. End-of-incident fields (closed_at, closed_code, resolved_by, resolved_at), fields that change after creation and the five fields that identify people are removed.
 
+## The prototype
+
+**Power BI dashboard** (`powerbi/practicum_powerbi.pbix`, needs Power BI Desktop on Windows). All three pages are also in [`powerbi/SLA_EarlyWarning_Dashboard.pdf`](powerbi/SLA_EarlyWarning_Dashboard.pdf).
+
+| Page | What it shows |
+|---|---|
+| Overview | Incidents and breach rates by priority, month and assignment group |
+| Risk list | Every test ticket with its risk score, a traffic light (High, Watch, Normal) and up to three reasons; filter by status and assignment group |
+| Model check | The strongest risk factors and each status compared with the real outcome |
+
+![Overview page](https://github.com/zukui1984/sla-early-warning/blob/master/powerbi/Figure%203%20-%20Overview.jpg)
+![Risk list page](https://github.com/zukui1984/sla-early-warning/blob/master/powerbi/Figure%205%20-%20Risk%20list.jpg)
+![Model check page](https://github.com/zukui1984/sla-early-warning/blob/master/powerbi/Figure%204%20-%20Model%20check.jpg)
+
+**Escalation rules**
+
+| Risk score | Status | Action for the team lead |
+|---|---|---|
+| 0.50 or more | High | Check the routing now and escalate if needed |
+| 0.40 to under 0.50 | Watch | Review within one hour |
+| Below 0.40 | Normal | Normal handling |
+
+**n8n alert** (): runs every morning at 8:00 or by hand, reads `data/predictions.csv` from this repository, keeps the High tickets and sends the five with the highest scores as one ntfy push notification.
+
+![n8n workflow](n8n/n8n-1.jpg)
+
+## Repository structure
+
+| Folder | Content |
+|---|---|
+| `data/` | Dataset setup in BigQuery (`gcp_bigquery/readme.md`), `fct_incidents.csv`, `predictions.csv`, `risk_factors.csv`, `tree_rules.txt`, CRISP-DM figure |
+| `dbt/` | dbt project: `stg_incident_events` → `int_first_event` / `int_last_event` → `fct_incidents`, with tests in `schema.yml` |
+| `python/` | `1_model.ipynb`: model comparison and threshold choice; `2_risk_scores.ipynb`: risk scores, reasons and output files |
+| `powerbi/` | Dashboard file and full-size screenshots of the three pages |
+| `n8n/` | Alert workflow (import into n8n) and screenshots |
+| `incident_sla_dataset.zip` | The original dataset (`incident_event_log.csv`) |
+
+## How to reproduce
+
+1. **Data:** unzip `incident_sla_dataset.zip` and load `incident_event_log.csv` into BigQuery as described in [`data/gcp_bigquery/readme.md`](data/gcp_bigquery/readme.md).
+2. **dbt:** in `dbt/`, run `dbt run` and `dbt test` with your own BigQuery connection in `profiles.yml`. Never commit the service-account key.
+3. **Python:** run the notebooks in `python/` in order. `2_risk_scores.ipynb` writes `predictions.csv`, `risk_factors.csv` and `tree_rules.txt`.
+4. **Power BI:** open `powerbi/practicum_powerbi.pbix` and refresh the data.
+5. **n8n:** import the workflow JSON, set your own ntfy topic and run it.
 
 ## Data, licence and ethics
 
