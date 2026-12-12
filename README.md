@@ -32,6 +32,7 @@ flowchart LR
     F --> H[n8n workflow<br/>daily 8:00] --> I[ntfy push alert]
 ```
 
+
 To avoid data leakage, only fields known at ticket creation are used. End-of-incident fields (closed_at, closed_code, resolved_by, resolved_at), fields that change after creation and the five fields that identify people are removed.
 
 
