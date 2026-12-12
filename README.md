@@ -37,7 +37,7 @@ To avoid data leakage, only fields known at ticket creation are used. End-of-inc
 
 ## The prototype
 
-**Power BI dashboard** (`powerbi/practicum_powerbi.pbix`, needs Power BI Desktop on Windows). All three pages are also in [`powerbi`](https://github.com/zukui1984/sla-early-warning/tree/master/powerbi).
+**Power BI dashboard** (`powerbi/practicum_powerbi.pbix`, needs Power BI Desktop on Windows). All three pages are also as [`PDF_format`](https://github.com/zukui1984/sla-early-warning/blob/master/powerbi/sla_early_warning_dashboard.pdf).
 
 | Page | What it shows |
 |---|---|
