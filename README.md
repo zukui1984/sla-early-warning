@@ -65,10 +65,11 @@ To avoid data leakage, only fields known at ticket creation are used. End-of-inc
 
 | Folder | Content |
 |---|---|
+| `gcp_bigquery/` | How to load the data into BigQuery, and six SQL scripts: upload check, export of the dbt table, leakage check, breach rates by priority and month, time split |
 | `data/` | Dataset setup in BigQuery (`gcp_bigquery/readme.md`), `fct_incidents.csv`, `predictions.csv`, `risk_factors.csv`, `tree_rules.txt`, CRISP-DM figure |
 | `dbt/` | dbt project: `stg_incident_events` → `int_first_event` / `int_last_event` → `fct_incidents`, with tests in `schema.yml` |
 | `python/` | `1_model.ipynb`: model comparison and threshold choice; `2_risk_scores.ipynb`: risk scores, reasons and output files |
-| `powerbi/` | Dashboard file and full-size screenshots of the three pages |
+| `powerbi/` | Dashboard file and a PDF of all three pages (incl. screenshots) |
 | `n8n/` | Alert workflow (import into n8n) and screenshots |
 | `incident_sla_dataset.zip` | The original dataset (`incident_event_log.csv`) or this link: https://archive.ics.uci.edu/dataset/498/incident+management+process+enriched+event+log |
 
