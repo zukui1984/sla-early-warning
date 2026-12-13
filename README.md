@@ -75,7 +75,7 @@ To avoid data leakage, only fields known at ticket creation are used. End-of-inc
 
 ## How to reproduce
 
-1. **Data:** unzip `incident_sla_dataset.zip` and load `incident_event_log.csv` into BigQuery as described in [`data/gcp_bigquery/readme.md`](data/gcp_bigquery/readme.md).
+1. **Data:** unzip `incident_sla_dataset.zip` and load `incident_event_log.csv` into BigQuery.
 2. **dbt:** in `dbt/`, run `dbt run` and `dbt test` with your own BigQuery connection in `profiles.yml`. Never commit the service-account key.
 3. **Python:** run the notebooks in `python/` in order. `2_risk_scores.ipynb` writes `predictions.csv`, `risk_factors.csv` and `tree_rules.txt`.
 4. **Power BI:** open `powerbi/practicum_powerbi.pbix` and refresh the data.
