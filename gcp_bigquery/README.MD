@@ -6,7 +6,7 @@
 ## Load the data
 
 1. Unzip `incident_sla_dataset.zip` from this repository, or download the [Incident Management dataset](https://archive.ics.uci.edu/dataset/498/incident+management+process+enriched+event+log) from UCI, to get `incident_event_log.csv`.
-2. **Create a dataset.** In the [BigQuery console](https://console.cloud.google.com/bigquery)
+2. **Create a dataset.** In the [BigQuery console](https://console.cloud.google.com/bigquery), click `⋮` next to your project, choose **Create dataset**, name it `raw` and set the location to **EU**.
 3. **Create the table.** Click `⋮` next to `raw` and choose **Create table**:
    * **Source:** upload `incident_event_log.csv`, format **CSV**
    * **Table:** `incident_event_log`
