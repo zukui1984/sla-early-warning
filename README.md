@@ -57,9 +57,13 @@ To avoid data leakage, only fields known at ticket creation are used. End-of-inc
 | 0.40 to under 0.50 | Watch | Review within one hour |
 | Below 0.40 | Normal | Normal handling |
 
-**n8n alert** (`n8n/SLA Early-Warning alert.json`): runs every morning at 8:00 or by hand, reads `data/predictions.csv` from this repository, keeps the High tickets and sends the five with the highest scores as one ntfy push notification.
+**n8n workflow** (`n8n/SLA Early-Warning alert.json`): runs every morning at 8:00 or by hand, reads `data/predictions.csv` from this repository, keeps the High tickets and sends the five with the highest scores as one ntfy push notification.
 
 ![n8n workflow](n8n/n8n-1.jpg)
+
+**ntfy alert**
+
+![ntfy](https://github.com/zukui1984/sla-early-warning/blob/master/n8n/ntfy-alert.jpg) 
 
 ## Repository structure
 
