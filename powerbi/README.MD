@@ -8,4 +8,4 @@
 
 ### Figure 5 - Risk list
 
-![Model check](https://github.com/zukui1984/sla-early-warning/blob/master/powerbi/Figure%205%20-%20Risk%20list.jpg)
+![Risk list](https://github.com/zukui1984/sla-early-warning/blob/master/powerbi/Figure%205%20-%20Risk%20list.jpg)
